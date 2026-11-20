@@ -41,5 +41,36 @@ PROMPT='%F{cyan}%n@%m%f:%F{blue}%~%f %# '
 source /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 
 # Syntax highlighting - must be loaded last
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+# source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
+
+export EDITOR=vim
+
+export VISUAL=vim
+
+# Enable Vim keybindings
+# bindkey -v
+
+# Load Vim mode plugin
+source ~/.local/share/zsh-vim-mode/zsh-vim-mode.plugin.zsh
+
+
+# Enhanced Vim mode
+# source ~/.zsh-vi-mode/zsh-vi-mode.plugin.zsh
+
+# Add a reload subcommand without changing other Codex commands
+codex() {
+    if [[ "$1" == "reload" ]]; then
+        shift
+        command codex app-server daemon restart "$@"
+    else
+        command codex "$@"
+    fi
+}
+alias perf='/usr/lib/linux-tools-6.8.0-147/perf'
+
+# set the HTTP for the results
+export HTTP_PROXY="http://127.0.0.1:7897"
+export HTTPS_PROXY="$HTTP_PROXY"
+export https_proxy="$HTTPS_PROXY"
+export http_proxy="$HTTP_PROXY"
