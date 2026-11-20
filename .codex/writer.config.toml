@@ -1,0 +1,11 @@
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+[marketplaces.writer-local]
+source_type = "local"
+source = "/home/kataz/.codex/writer"
+
+[plugins."writer-research@writer-local"]
+enabled = true
+
+[projects."/home/kataz/research/yuyechen/write"]
+trust_level = "trusted"

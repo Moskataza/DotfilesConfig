@@ -1,0 +1,55 @@
+model = "gpt-6-astra"
+model_reasoning_effort = "high"
+[tui]
+screen_reader_detection_done = true
+vim_mode_default = true
+fullscreen_transcript = true
+notifications = true
+notification_method = "auto"
+notification_condition = "unfocused"
+
+[sandbox_workspace_write]
+network_access = true
+
+[tui.model_availability_nux]
+"gpt-6.1-sol" = 4
+
+[marketplaces.mattpocock]
+source_type = "git"
+source = "https://github.com/mattpocock/skills.git"
+
+[plugins."mattpocock-skills@mattpocock"]
+enabled = true
+
+[projects."/home/kataz/projects/storm"]
+trust_level = "trusted"
+
+[projects."/home/kataz/research/AttackLLM"]
+trust_level = "trusted"
+
+[projects."/home/kataz/research/yuyechen/CVPR2026"]
+trust_level = "trusted"
+
+[projects."/home/kataz/learning/databasehomework/database-homework"]
+trust_level = "trusted"
+
+[projects."/home/kataz/learning/ai-publication-assistanter/ai-passage-creator"]
+trust_level = "trusted"
+
+[projects."/home/kataz/research/yuyechen/write"]
+trust_level = "trusted"
+
+[projects."/home/kataz/research/FTCD"]
+trust_level = "trusted"
+
+[projects."/home/kataz/research/EverAdapt"]
+trust_level = "trusted"
+
+[mcp_servers.debugmcp]
+command = "/home/kataz/.nvm/versions/node/v24.21.0/bin/node"
+args = ["/home/kataz/.nvm/versions/node/v24.21.0/bin/debugmcp", "serve", "--stdio"]
+
+[hooks.state]
+
+[hooks.state."/home/kataz/research/FTCD/.codex/config.toml:session_start:0:0"]
+trusted_hash = "sha256:a98bd4ec8cb3d95a278eb1b81e328d0cb1f7d7850d3875d4b26684ca2121c7bd"

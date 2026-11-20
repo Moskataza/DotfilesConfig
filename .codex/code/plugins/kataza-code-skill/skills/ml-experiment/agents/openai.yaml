@@ -1,0 +1,9 @@
+interface:
+  display_name: ML Experiment
+  short_description: Reproducible PyTorch and GPU experiment implementation.
+  default_prompt: Apply reproducibility, seed, dataset, metric and checkpoint safeguards
+    to this ML coding task.
+policy:
+  products:
+  - CODEX
+  allow_implicit_invocation: false

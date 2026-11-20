@@ -1,0 +1,9 @@
+interface:
+  display_name: Implementation Handoff
+  short_description: Transfer only qualifying completed decisions to Matt Pocock.
+  default_prompt: After verifying the code, prepare durable decision candidates and
+    pass them to Matt Pocock domain-modeling if available.
+policy:
+  products:
+  - CODEX
+  allow_implicit_invocation: false

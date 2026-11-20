@@ -1,0 +1,10 @@
+interface:
+  display_name: Search for Implementation
+  short_description: Locate reusable source code, partial implementations, and official
+    docs.
+  default_prompt: Search existing implementations for the agreed module/function map;
+    preserve URLs, versions and licenses.
+policy:
+  products:
+  - CODEX
+  allow_implicit_invocation: false

@@ -1,0 +1,5 @@
+# Optional, explicit per-project configuration. Copy to the root of YOUR project.
+# Choose any parent folder you control; relative paths resolve from the project root.
+[workspace]
+materials_parent = "./research-materials"
+# Or: materials_parent = "/workspace/my-project-materials"

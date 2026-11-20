@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "writer-research",
+  "version": "1.0.0",
+  "description": "Academic research writing, peer review, citations, and document processing."
+}

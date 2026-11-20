@@ -1,0 +1,8 @@
+interface:
+  display_name: "Setup Kataza Code Skill"
+  short_description: "Configure per-project implementation materials safely"
+  default_prompt: "Use $kataza-code-skill:setup-kataza-code-skill to inspect this repository and configure its implementation materials directory, with approval before writing."
+policy:
+  products:
+    - CODEX
+  allow_implicit_invocation: false

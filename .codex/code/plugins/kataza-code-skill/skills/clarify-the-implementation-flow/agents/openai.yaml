@@ -1,0 +1,9 @@
+interface:
+  display_name: Clarify Implementation Flow
+  short_description: Define modules, contracts, technologies, and implementation order.
+  default_prompt: Clarify this complex implementation at the right abstraction level.
+    Do not write domain docs.
+policy:
+  products:
+  - CODEX
+  allow_implicit_invocation: false

@@ -1,0 +1,9 @@
+interface:
+  display_name: Research Code
+  short_description: VLM compression attacks, hard forward and surrogate backward.
+  default_prompt: Apply research-code invariants and evaluation safeguards to this
+    implementation.
+policy:
+  products:
+  - CODEX
+  allow_implicit_invocation: false

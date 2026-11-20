@@ -1,0 +1,9 @@
+interface:
+  display_name: Code With Information
+  short_description: Implement from verified sources with tests and traceability.
+  default_prompt: Implement using the selected sources and existing project conventions;
+    verify the change.
+policy:
+  products:
+  - CODEX
+  allow_implicit_invocation: false

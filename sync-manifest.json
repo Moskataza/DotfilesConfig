@@ -1,0 +1,58 @@
+{
+  "files": [
+    ".zshrc",
+    ".zshenv",
+    ".tmux.conf",
+    ".bashrc",
+    ".bash_logout",
+    ".profile",
+    ".gitconfig",
+    ".vimrc",
+    ".condarc",
+    ".npmrc",
+    ".config/git/ignore",
+    ".config/gh/config.yml",
+    ".config/pip/pip.conf",
+    ".config/htop/htoprc",
+    ".config/mimeapps.list",
+    ".config/debugmcp/config.json",
+    ".codex/config.toml",
+    ".codex/code.config.toml",
+    ".codex/writer.config.toml",
+    ".claude/CLAUDE.md",
+    ".claude/settings.json",
+    ".claude/settings.local.json",
+    ".claude-work/settings.json",
+    ".agents/.skill-lock.json"
+  ],
+  "directories": [
+    ".codex/code",
+    ".codex/writer/.agents",
+    ".codex/writer/plugins",
+    ".claude/agents",
+    ".claude/commands",
+    ".claude/rules",
+    ".claude/output-styles",
+    ".claude/workflows",
+    ".claude/skills/code-teach",
+    ".claude/skills/framework-patterns"
+  ],
+  "sanitize_json": [
+    ".claude/settings.json",
+    ".claude/settings.local.json",
+    ".claude-work/settings.json"
+  ],
+  "exclude_names": [
+    ".git",
+    "node_modules",
+    "__pycache__",
+    "sources",
+    "backup-global-skills",
+    ".DS_Store"
+  ],
+  "exclude_suffixes": [
+    ":Zone.Identifier",
+    ".pyc",
+    ".pyo"
+  ]
+}

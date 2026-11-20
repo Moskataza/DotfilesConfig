@@ -1,0 +1,15 @@
+model = "gpt-6.1-sol"
+model_reasoning_effort = "high"
+# Kataza Code Profile
+[marketplaces.kataza-local]
+source_type = "local"
+source = "/home/kataz/.codex/code"
+
+[plugins."kataza-code-skill@kataza-local"]
+enabled = true
+
+[notice]
+hide_rate_limit_model_nudge = true
+
+[projects."/home/kataz/research/FTCD"]
+trust_level = "trusted"

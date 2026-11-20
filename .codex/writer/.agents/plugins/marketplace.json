@@ -1,0 +1,17 @@
+{
+  "name": "writer-local",
+  "plugins": [
+    {
+      "name": "writer-research",
+      "source": {
+        "source": "local",
+        "path": "./plugins/writer-research"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

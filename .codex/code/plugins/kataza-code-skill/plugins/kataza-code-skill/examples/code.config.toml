@@ -1,0 +1,4 @@
+# MERGE this block into ~/.codex/code.config.toml.
+# Only codex --profile code enables this plugin, provided no higher-precedence override changes it.
+[plugins."kataza-code-skill@kataza-local"]
+enabled = true

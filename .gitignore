@@ -1,0 +1,26 @@
+# Private credentials and runtime artifacts
+**/auth.json
+**/.credentials.json
+**/hosts.yml
+**/.env
+**/*.env
+**/credentials.toml
+**/*_history
+**/history.jsonl
+**/*.sqlite*
+**/*.log
+**/__pycache__/
+**/*.py[co]
+**/node_modules/
+**/*:Zone.Identifier
+.codex/rules/
+.codex/sessions/
+.codex/cache/
+.codex/plugins/cache/
+.claude/projects/
+.claude/sessions/
+.claude/skills/learned/
+.claude/plugins/cache/
+.config/openai/
+.config/everadapt/
+.ssh/

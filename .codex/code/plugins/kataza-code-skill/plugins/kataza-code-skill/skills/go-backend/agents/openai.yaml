@@ -1,0 +1,9 @@
+interface:
+  display_name: Go Backend
+  short_description: Guidance for Gin, GORM, Redis, gRPC and API contracts.
+  default_prompt: Apply Go backend conventions to this task without duplicating Matt
+    Pocock implementation workflow.
+policy:
+  products:
+  - CODEX
+  allow_implicit_invocation: false

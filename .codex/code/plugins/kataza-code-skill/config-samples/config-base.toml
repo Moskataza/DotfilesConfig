@@ -1,0 +1,4 @@
+# MERGE this block into ~/.codex/config.toml; do NOT overwrite your entire file.
+# Disabled in normal/default Codex sessions.
+[plugins."kataza-code-skill@kataza-local"]
+enabled = false

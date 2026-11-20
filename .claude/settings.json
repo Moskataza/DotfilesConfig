@@ -1,0 +1,56 @@
+{
+  "env": {
+    "ANTHROPIC_MODEL": "cx/gpt-6.1-sol",
+    "ANTHROPIC_DEFAULT_OPUS_MODEL": "cx/gpt-6.1-sol",
+    "ANTHROPIC_DEFAULT_SONNET_MODEL": "cx/gpt-6.1-sol",
+    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "cx/gpt-6.1-sol",
+    "ANTHROPIC_BASE_URL": "http://localhost:20128/v1",
+    "HTTP_PROXY": "http://127.0.0.1:7897",
+    "HTTPS_PROXY": "http://127.0.0.1:7897",
+    "ALL_PROXY": "http://127.0.0.1:7897",
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "OMC_ALLOW_LOCALHOST_ANTHROPIC_BASE_URL": "true",
+    "OMC_MODEL_HIGH": "cx/gpt-6.1-sol",
+    "OMC_MODEL_MEDIUM": "cx/gpt-6.1-sol",
+    "OMC_MODEL_LOW": "cx/gpt-6.1-sol",
+    "CLAUDE_CODE_AUTO_MODE_SERVER": "0"
+  },
+  "enabledPlugins": {
+    "context7@claude-plugins-official": true,
+    "playwright@claude-plugins-official": true,
+    "oh-my-claudecode@omc": true,
+    "typescript-lsp@claude-plugins-official": true,
+    "ecc@ecc": true,
+    "mgrep@Mixedbread-Grep": true,
+    "mattpocock-skills@claude-plugins-official": true
+  },
+  "extraKnownMarketplaces": {
+    "omc": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/Yeachan-Heo/oh-my-claudecode.git"
+      }
+    },
+    "ecc": {
+      "source": {
+        "source": "git",
+        "url": "https://github.com/affaan-m/ECC.git"
+      }
+    },
+    "Mixedbread-Grep": {
+      "source": {
+        "source": "github",
+        "repo": "mixedbread-ai/mgrep"
+      }
+    }
+  },
+  "pluginConfigs": {
+    "ecc@ecc": {
+      "options": {
+        "hooks_enabled": true
+      }
+    }
+  },
+  "theme": "dark-daltonized",
+  "editorMode": "vim"
+}

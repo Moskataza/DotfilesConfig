@@ -1,0 +1,34 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "kataza-code-skill",
+  "version": "0.3.1",
+  "description": "Codex-only skills for complex implementation: clarify module flow, research reusable code and docs, implement with source evidence, and hand off only durable decisions to the installed Matt Pocock domain-modeling skill.",
+  "author": {
+    "name": "Kataza"
+  },
+  "keywords": [
+    "codex",
+    "source-guided-implementation",
+    "software-engineering",
+    "research",
+    "provenance"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Kataza Code Skill",
+    "shortDescription": "Source-guided implementation skills for Codex",
+    "longDescription": "A small Codex add-on to Matt Pocock’s engineering workflows. Clarify complex code, locate vetted implementations, implement with references, and selectively transfer durable decisions after verification.",
+    "developerName": "Kataza",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $kataza-code-skill:clarify-the-implementation-flow to design a complex code implementation without editing domain documents.",
+      "Use $kataza-code-skill:search-for-implementation to find reusable source code and official documentation for the implementation.",
+      "Use $kataza-code-skill:implementation-handoff to transfer qualifying completed decisions to Matt Pocock domain-modeling."
+    ],
+    "brandColor": "#287DE0"
+  }
+}

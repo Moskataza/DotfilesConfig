@@ -1,0 +1,20 @@
+{
+  "name": "kataza-local",
+  "interface": {
+    "displayName": "kataza-code-skill"
+  },
+  "plugins": [
+    {
+      "name": "kataza-code-skill",
+      "source": {
+        "source": "local",
+        "path": "./plugins/kataza-code-skill/"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

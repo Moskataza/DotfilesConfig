@@ -1,0 +1,9 @@
+interface:
+  display_name: Container Stack
+  short_description: Docker, Compose, Nginx, and service configuration.
+  default_prompt: Apply container deployment and configuration safeguards to this
+    change.
+policy:
+  products:
+  - CODEX
+  allow_implicit_invocation: false
