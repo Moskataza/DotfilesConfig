@@ -23,9 +23,13 @@
     ".claude/settings.json",
     ".claude/settings.local.json",
     ".claude-work/settings.json",
-    ".agents/.skill-lock.json"
+    ".agents/.skill-lock.json",
+    ".gemini/antigravity-cli/settings.json",
+    ".agy-powerline/statusline.config.json",
+    ".local/bin/agy-statusline.sh"
   ],
   "directories": [
+    ".agy-profiles",
     ".codex/code",
     ".codex/writer/.agents",
     ".codex/writer/plugins",
@@ -40,7 +44,8 @@
   "sanitize_json": [
     ".claude/settings.json",
     ".claude/settings.local.json",
-    ".claude-work/settings.json"
+    ".claude-work/settings.json",
+    ".gemini/antigravity-cli/settings.json"
   ],
   "exclude_names": [
     ".git",

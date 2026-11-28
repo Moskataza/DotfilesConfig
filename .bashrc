@@ -154,3 +154,7 @@ claude-work() {
         CLAUDE_CONFIG_DIR="$HOME/.claude-work" \
         claude "$@"
 }
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/kataz/.local/bin:$PATH"

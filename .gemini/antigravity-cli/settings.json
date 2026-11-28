@@ -1,0 +1,15 @@
+{
+  "colorScheme": "colorblind-friendly dark",
+  "editor": "vim",
+  "editorMode": "vim",
+  "model": "Gemini 4 Neon (High)",
+  "showThinking": true,
+  "statusLine": {
+    "type": "command",
+    "command": "'/home/kataz/.nvm/versions/node/v24.21.0/bin/node' '/home/kataz/.agy-powerline/statusline.js'"
+  },
+  "trustedWorkspaces": [
+    "/home/kataz",
+    "/home/kataz/research/FTCD-EBM"
+  ]
+}

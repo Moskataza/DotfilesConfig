@@ -9,6 +9,7 @@
 - Git、GitHub CLI（不含 hosts.yml）、pip、Conda、npm、htop、Debug MCP。
 - Codex：主配置、Code / Writer 配置及其本地插件目录。
 - Claude：脱敏后的 settings、个人指令、自定义 agent 和选定的个人 skills；claude-work 设置。
+- Antigravity (`agy`)：CLI 设置（`.gemini/antigravity-cli/settings.json`）、状态栏配置（`.agy-powerline/statusline.config.json`、`.local/bin/agy-statusline.sh`），以及隔离配置目录 `.agy-profiles/`（`matt` skills 与 `pstack` plugin；恢复到新机器后需在 `~/.agy-profiles/matt` 和 `~/.agy-profiles/pstack` 中各自执行 `git init` 作为隔离边界）。
 - 通用 skills 来源与版本信息：`.agents/.skill-lock.json`。
 
 路径清单在 `sync-manifest.json`；最近一次选中的文件在 `.sync-index.json`。

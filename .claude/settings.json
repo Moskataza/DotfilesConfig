@@ -1,19 +1,6 @@
 {
   "env": {
-    "ANTHROPIC_MODEL": "cx/gpt-6.1-sol",
-    "ANTHROPIC_DEFAULT_OPUS_MODEL": "cx/gpt-6.1-sol",
-    "ANTHROPIC_DEFAULT_SONNET_MODEL": "cx/gpt-6.1-sol",
-    "ANTHROPIC_DEFAULT_HAIKU_MODEL": "cx/gpt-6.1-sol",
-    "ANTHROPIC_BASE_URL": "http://localhost:20128/v1",
-    "HTTP_PROXY": "http://127.0.0.1:7897",
-    "HTTPS_PROXY": "http://127.0.0.1:7897",
-    "ALL_PROXY": "http://127.0.0.1:7897",
-    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
-    "OMC_ALLOW_LOCALHOST_ANTHROPIC_BASE_URL": "true",
-    "OMC_MODEL_HIGH": "cx/gpt-6.1-sol",
-    "OMC_MODEL_MEDIUM": "cx/gpt-6.1-sol",
-    "OMC_MODEL_LOW": "cx/gpt-6.1-sol",
-    "CLAUDE_CODE_AUTO_MODE_SERVER": "0"
+    "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1"
   },
   "enabledPlugins": {
     "context7@claude-plugins-official": true,

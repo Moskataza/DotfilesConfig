@@ -69,8 +69,48 @@ codex() {
 }
 alias perf='/usr/lib/linux-tools-6.8.0-147/perf'
 
+# Antigravity CLI - Dedicated AI Proxy & Isolated Profiles
+export AGY_PROXY="${AGY_PROXY:-http://127.0.0.1:7898}"
+export AGY_PROFILES_DIR="${AGY_PROFILES_DIR:-$HOME/.agy-profiles}"
+export AGY_MATT_DIR="${AGY_MATT_DIR:-$AGY_PROFILES_DIR/matt}"
+export AGY_PSTACK_DIR="${AGY_PSTACK_DIR:-$AGY_PROFILES_DIR/pstack}"
+
+agy() {
+    local -a extra_args=()
+    if [[ -n "${AGY_PROFILE_DIR:-}" ]]; then
+        if [[ ! -d "$AGY_PROFILE_DIR" ]]; then
+            echo "agy: profile directory not found: $AGY_PROFILE_DIR" >&2
+            return 1
+        fi
+        extra_args=(--add-dir "$AGY_PROFILE_DIR")
+    fi
+
+    AGY_PROFILE="${AGY_PROFILE:-}" \
+    HTTP_PROXY="$AGY_PROXY" \
+    HTTPS_PROXY="$AGY_PROXY" \
+    ALL_PROXY="$AGY_PROXY" \
+    http_proxy="$AGY_PROXY" \
+    https_proxy="$AGY_PROXY" \
+    all_proxy="$AGY_PROXY" \
+    NO_PROXY="localhost,127.0.0.1,::1" \
+    no_proxy="localhost,127.0.0.1,::1" \
+    command agy "${extra_args[@]}" "$@"
+}
+
+agy-matt() {
+    AGY_PROFILE="matt" AGY_PROFILE_DIR="$AGY_MATT_DIR" agy "$@"
+}
+
+agy-pstack() {
+    AGY_PROFILE="pstack" AGY_PROFILE_DIR="$AGY_PSTACK_DIR" agy "$@"
+}
+
 # set the HTTP for the results
 export HTTP_PROXY="http://127.0.0.1:7897"
 export HTTPS_PROXY="$HTTP_PROXY"
 export https_proxy="$HTTPS_PROXY"
 export http_proxy="$HTTP_PROXY"
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/kataz/.local/bin:$PATH"

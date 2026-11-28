@@ -1,5 +1,5 @@
-model = "gpt-6-astra"
-model_reasoning_effort = "high"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "medium"
 [tui]
 screen_reader_detection_done = true
 vim_mode_default = true
@@ -7,6 +7,8 @@ fullscreen_transcript = true
 notifications = true
 notification_method = "auto"
 notification_condition = "unfocused"
+status_line = ["model-with-reasoning", "context-used", "context-remaining", "context-window-size", "current-dir", "git-branch"]
+status_line_use_colors = true
 
 [sandbox_workspace_write]
 network_access = true
@@ -53,3 +55,9 @@ args = ["/home/kataz/.nvm/versions/node/v24.21.0/bin/debugmcp", "serve", "--stdi
 
 [hooks.state."/home/kataz/research/FTCD/.codex/config.toml:session_start:0:0"]
 trusted_hash = "sha256:a98bd4ec8cb3d95a278eb1b81e328d0cb1f7d7850d3875d4b26684ca2121c7bd"
+
+[hooks.state."/home/kataz/research/FTCD/.codex/config.toml:pre_tool_use:0:0"]
+trusted_hash = "sha256:bdbfdb2a6c2ce0d7cce0a48d5d8282d86c147495081c7ccbf10be88b46bea904"
+
+[hooks.state."/home/kataz/research/FTCD/.codex/config.toml:session_start:1:0"]
+trusted_hash = "sha256:b0bc18ebc362b8424144a628a2c641867059ded712992f2a39a378b0ef0950b8"
