@@ -6,6 +6,8 @@ disable-model-invocation: true
 
 # Swarm
 
+In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
+
 ## Start
 
 Open a todolist with one entry per phase before launching anything.
