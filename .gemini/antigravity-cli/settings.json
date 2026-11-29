@@ -2,7 +2,7 @@
   "colorScheme": "colorblind-friendly dark",
   "editor": "vim",
   "editorMode": "vim",
-  "model": "Gemini 4 Neon (High)",
+  "model": "Gemini 4 Neon (Medium)",
   "showThinking": true,
   "statusLine": {
     "type": "command",

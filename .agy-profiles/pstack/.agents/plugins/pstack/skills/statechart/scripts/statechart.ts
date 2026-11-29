@@ -110,6 +110,7 @@ try {
       ],
       {
         detached: true,
+        windowsHide: true,
         stdio: ["ignore", "inherit", "inherit"],
         env: { ...process.env, TMPDIR: tmp, TEMP: tmp, TMP: tmp },
       },
@@ -117,7 +118,7 @@ try {
     janitor = spawn(
       process.execPath,
       [...runtime, path.join(import.meta.dirname, "janitor.ts"), String(worker.pid), stage, tmp],
-      { detached: true, stdio: ["pipe", "ignore", "ignore"] },
+      { detached: true, windowsHide: true, stdio: ["pipe", "ignore", "ignore"] },
     );
     const toJanitor = janitor.stdin;
     toJanitor?.on("error", () => {});

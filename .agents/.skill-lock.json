@@ -2019,6 +2019,26 @@
       "pluginName": "mattpocock-skills",
       "installedAt": "2026-11-27T12:49:41.135Z",
       "updatedAt": "2026-11-27T12:49:41.135Z"
+    },
+    "ast-grep": {
+      "source": "ast-grep/agent-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ast-grep/agent-skill.git",
+      "commit": "0613dc7f82bbfb3b557380b54726b92f73358460",
+      "skillPath": "ast-grep/skills/ast-grep/SKILL.md",
+      "skillFolderHash": "6348724abcf567de5944e0ed0dfd7ec280ffced2",
+      "installedAt": "2026-11-28T16:02:28.590Z",
+      "updatedAt": "2026-11-28T16:02:28.590Z"
+    },
+    "ast-grep-outline": {
+      "source": "ast-grep/agent-skill",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/ast-grep/agent-skill.git",
+      "commit": "0613dc7f82bbfb3b557380b54726b92f73358460",
+      "skillPath": "ast-grep/skills/outline/SKILL.md",
+      "skillFolderHash": "674e18dc4236cf9ce407c908c11b8b9bf1c94d79",
+      "installedAt": "2026-11-28T16:02:28.594Z",
+      "updatedAt": "2026-11-28T16:02:28.594Z"
     }
   },
   "dismissed": {

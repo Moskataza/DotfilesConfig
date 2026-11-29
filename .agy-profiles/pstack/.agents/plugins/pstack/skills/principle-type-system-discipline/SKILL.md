@@ -1,12 +1,10 @@
 ---
 name: principle-type-system-discipline
 description: "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, exhaust variants, derive from authoritative schemas."
-disable-model-invocation: true
+user-invocable: false
 ---
 
 # Type System Discipline
-
-In Antigravity, read [the Antigravity adapter](../../docs/harness/antigravity.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Antigravity.
 
 Make the compiler reject impossible states, mismatched primitives, and unhandled variants.
 

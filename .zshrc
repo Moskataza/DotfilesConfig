@@ -114,3 +114,18 @@ export http_proxy="$HTTP_PROXY"
 
 # Added by Antigravity CLI installer
 export PATH="/home/kataz/.local/bin:$PATH"
+
+# ===== GNOME Keyring / Secret Service for WSL2 (persist agy OAuth tokens) =====
+if [[ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ]]; then
+    if [[ -S "/run/user/$(id -u)/bus" ]]; then
+        export DBUS_SESSION_BUS_ADDRESS="unix:path=/run/user/$(id -u)/bus"
+    elif [[ -x /usr/bin/dbus-launch ]]; then
+        eval "$(/usr/bin/dbus-launch --sh-syntax)"
+    fi
+fi
+
+if [[ -x /usr/bin/gnome-keyring-daemon ]]; then
+    if ! /usr/bin/dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus org.freedesktop.DBus.NameHasOwner string:org.freedesktop.secrets 2>/dev/null | grep -q 'boolean true'; then
+        eval "$(/usr/bin/gnome-keyring-daemon --start --components=secrets 2>/dev/null | sed -n 's/^\([A-Z_][A-Z0-9_]*=.*\)/export \1/p')"
+    fi
+fi
