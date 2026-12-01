@@ -1,0 +1,17 @@
+{
+  "name": "dsh-profile-dsh-tui",
+  "private": true,
+  "dependencies": {
+    "@deepseek-harness-tui/dsh-tui": "^0.20.2",
+    "@local/agentsview-gaps": "link:/home/kataz/tools/AgentsView/agentsview-gaps"
+  },
+  "dsh": {
+    "profile": {
+      "bundles": [
+        "@deepseek-ai/dsh-base",
+        "@deepseek-harness-tui/dsh-tui",
+        "@local/agentsview-gaps"
+      ]
+    }
+  }
+}

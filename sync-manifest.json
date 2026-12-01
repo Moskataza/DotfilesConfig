@@ -26,7 +26,27 @@
     ".agents/.skill-lock.json",
     ".gemini/antigravity-cli/settings.json",
     ".agy-powerline/statusline.config.json",
-    ".local/bin/agy-statusline.sh"
+    ".local/bin/agy-statusline.sh",
+    ".dsh/profiles/dsh-tui/package.json",
+    ".dsh/profiles/dsh-tui/pnpm-workspace.yaml",
+    ".dsh/profiles/dsh-tui/pnpm-lock.yaml",
+    ".dsh/profiles/dsh-tui/cordis.yml",
+    ".dsh/profiles/dsh-tui/cordis.patch.yml",
+    ".dsh-remote/profiles/dsh-tui/package.json",
+    ".dsh-remote/profiles/dsh-tui/pnpm-workspace.yaml",
+    ".dsh-remote/profiles/dsh-tui/pnpm-lock.yaml",
+    ".dsh-remote/profiles/dsh-tui/cordis.yml",
+    ".dsh-remote/profiles/dsh-tui/cordis.patch.yml",
+    ".dsh-tui/settings.json",
+    ".dsh-tui/model.json",
+    ".dsh-tui/model-recents.json",
+    "tools/dsh-remote-runtime/package.json",
+    "tools/dsh-remote-runtime/package-lock.json",
+    "tools/dsh-remote-cli/package.json",
+    "tools/dsh-remote-cli/package-lock.json",
+    "tools/dsh-remote-cli/remote-peers.json",
+    "tools/dsh-remote-cli/tui-deps.json",
+    "tools/AgentsView/agentsview-mcp"
   ],
   "directories": [
     ".agy-profiles",
@@ -39,7 +59,8 @@
     ".claude/output-styles",
     ".claude/workflows",
     ".claude/skills/code-teach",
-    ".claude/skills/framework-patterns"
+    ".claude/skills/framework-patterns",
+    "tools/AgentsView/agentsview-gaps"
   ],
   "sanitize_json": [
     ".claude/settings.json",

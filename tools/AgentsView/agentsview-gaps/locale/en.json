@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AgentsView gaps",
+    "description": "Reads the AgentsView archive through MCP and reports where the agent environment leaks effort, then turns one approved finding into a check, script, or skill.",
+    "detail": "docs/DETAIL.md"
+  }
+}

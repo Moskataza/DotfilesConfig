@@ -105,6 +105,36 @@ agy-pstack() {
     AGY_PROFILE="pstack" AGY_PROFILE_DIR="$AGY_PSTACK_DIR" agy "$@"
 }
 
+agy-shim() {
+    local -a extra_args=()
+    if [[ -n "${AGY_PROFILE_DIR:-}" ]]; then
+        if [[ ! -d "$AGY_PROFILE_DIR" ]]; then
+            echo "agy-shim: profile directory not found: $AGY_PROFILE_DIR" >&2
+            return 1
+        fi
+        extra_args=(--add-dir "$AGY_PROFILE_DIR")
+    fi
+
+    AGY_PROFILE="${AGY_PROFILE:-}" \
+    HTTP_PROXY="$AGY_PROXY" \
+    HTTPS_PROXY="$AGY_PROXY" \
+    ALL_PROXY="$AGY_PROXY" \
+    http_proxy="$AGY_PROXY" \
+    https_proxy="$AGY_PROXY" \
+    all_proxy="$AGY_PROXY" \
+    NO_PROXY="localhost,127.0.0.1,::1" \
+    no_proxy="localhost,127.0.0.1,::1" \
+    command /home/kataz/tools/agy-reader/agy-shim "${extra_args[@]}" "$@"
+}
+
+agy-matt-shim() {
+    AGY_PROFILE="matt" AGY_PROFILE_DIR="$AGY_MATT_DIR" agy-shim "$@"
+}
+
+agy-pstack-shim() {
+    AGY_PROFILE="pstack" AGY_PROFILE_DIR="$AGY_PSTACK_DIR" agy-shim "$@"
+}
+
 # set the HTTP for the results
 export HTTP_PROXY="http://127.0.0.1:7897"
 export HTTPS_PROXY="$HTTP_PROXY"
@@ -129,3 +159,42 @@ if [[ -x /usr/bin/gnome-keyring-daemon ]]; then
         eval "$(/usr/bin/gnome-keyring-daemon --start --components=secrets 2>/dev/null | sed -n 's/^\([A-Z_][A-Z0-9_]*=.*\)/export \1/p')"
     fi
 fi
+
+
+# AgentsView
+export AGENTSVIEW_HOME="$HOME/tools/AgentsView"
+export AGENTSVIEW_DATA_DIR="$AGENTSVIEW_HOME/data"
+export PATH="$AGENTSVIEW_HOME:$PATH"
+export PATH="$HOME/tools/AgentsView:$PATH"
+
+
+# go
+export PATH="$HOME/tools/go/bin:$PATH"
+
+# agy-reader
+export PATH="$HOME/tools/agy-reader:$PATH"
+
+
+# Independent DSH Remote Runtime
+dsh-remote() {
+    local runtime="$HOME/tools/dsh-remote-runtime"
+
+    DSH_HOME="$HOME/.dsh-remote" \
+    PATH="$runtime/node_modules/.bin:$PATH" \
+    "$runtime/node_modules/.bin/dsh" "$@"
+}
+
+# Independent DSH Remote TUI
+dst-remote() {
+    dsh-remote --profile dsh-tui "$@"
+}
+
+# Independent DSH Remote Management CLI
+ds-harness-remote() {
+    local runtime="$HOME/tools/dsh-remote-cli"
+
+    DSH_HOME="$HOME/.dsh-remote" \
+    PATH="$runtime/node_modules/.bin:$PATH" \
+    "$runtime/node_modules/.bin/ds-harness-remote" "$@"
+}
+

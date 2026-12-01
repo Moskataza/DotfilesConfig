@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@deepseek-ai/dsh": "0.2.2-rc.1",
+    "@deepseek-harness-tui/dsh-tui": "0.20.1"
+  }
+}

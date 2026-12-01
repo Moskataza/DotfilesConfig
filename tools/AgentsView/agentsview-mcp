@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+export AGENTSVIEW_DATA_DIR="/home/kataz/tools/AgentsView/data"
+
+exec agentsview mcp "$@"

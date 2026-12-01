@@ -1,0 +1,21 @@
+# A second skill provider, mounted on the Host plane with its own providerName.
+#
+# Why not patch the preset's skill-filesystem row: a preset row lives in the
+# preset's own realm, so an id-targeted patch cannot reach it, and the
+# preset-patch escape hatch replaces that row's `config` as a whole. That would
+# drop the bundled customSkillDirs entry the `standard` preset ships, and
+# restating it means copying a `!!js` expression whose `baseUrl` resolves inside
+# the preset, not inside this bundle.
+#
+# A separate provider with `includeDefaultRoots: false` scans only this
+# directory, so built-in roots keep loading through the preset's own provider and
+# nothing is scanned twice. Toggling this bundle removes the provider and the
+# skills with it.
+- insert:
+    - id: agentsview-gaps-skills
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: agentsview-gaps
+        includeDefaultRoots: false
+        customSkillDirs:
+          - /home/kataz/tools/AgentsView/agentsview-gaps/skills

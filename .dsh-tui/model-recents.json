@@ -1,0 +1,12 @@
+{
+  "models": [
+    {
+      "provider": "lalpi",
+      "id": "deepseek-v4.1-flash"
+    },
+    {
+      "provider": "kakou",
+      "id": "deepseek-v4.1-flash"
+    }
+  ]
+}

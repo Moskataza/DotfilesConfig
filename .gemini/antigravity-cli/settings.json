@@ -2,7 +2,12 @@
   "colorScheme": "colorblind-friendly dark",
   "editor": "vim",
   "editorMode": "vim",
-  "model": "Gemini 4 Neon (Medium)",
+  "model": "Gemini 4 Hydrogen (Medium)",
+  "permissions": {
+    "allow": [
+      "command(ssh -p 15222 suhaotian@10.12.120.236 'mkdir -p /home/suhaotian/kataza/FTCD-EBM /workspace/suhaotian/kataza/FTCD/outputs/ebm')"
+    ]
+  },
   "showThinking": true,
   "statusLine": {
     "type": "command",
@@ -10,6 +15,7 @@
   },
   "trustedWorkspaces": [
     "/home/kataz",
-    "/home/kataz/research/FTCD-EBM"
+    "/home/kataz/research/FTCD-EBM",
+    "/home/kataz/tools"
   ]
 }

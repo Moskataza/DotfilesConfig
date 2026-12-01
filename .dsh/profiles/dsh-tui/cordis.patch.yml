@@ -1,0 +1,33 @@
+# Your patch layer for this dsh profile, applied after every bundle layer:
+# a top-level YAML array of loader patch entries (id-targeted config
+# overrides, disables, and insert lists; `!!js` expressions allowed).
+- id: llm-pi-ai
+  name: "@deepseek-ai/dsh-llm-pi-ai"
+  config:
+    providers:
+      kakou:
+        apiKeyEnv: KAKOU_API_KEY
+        baseURL: https://api.kakouai.com/v1
+        api: openai-completions
+        models:
+          - id: deepseek-v4.1-flash
+          - id: glm-5.3-flash
+        retryPolicy:
+          mode: normal
+          maxRetries: 5
+          retryableCodes:
+            - EMPTY_RESPONSE
+            - RATE_LIMIT
+            - SERVER
+            - TIMEOUT
+            - TRANSPORT
+            - STREAM_CLOSED
+
+- insert:
+    - id: mcp-agentsview
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        transport: stdio
+        serverName: agentsview
+        command: /home/kataz/tools/AgentsView/agentsview-mcp
+        args: []

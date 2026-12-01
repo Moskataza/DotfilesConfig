@@ -10,6 +10,8 @@
 - Codex：主配置、Code / Writer 配置及其本地插件目录。
 - Claude：脱敏后的 settings、个人指令、自定义 agent 和选定的个人 skills；claude-work 设置。
 - Antigravity (`agy`)：CLI 设置（`.gemini/antigravity-cli/settings.json`）、状态栏配置（`.agy-powerline/statusline.config.json`、`.local/bin/agy-statusline.sh`），以及隔离配置目录 `.agy-profiles/`（`matt` skills 与 `pstack` plugin；恢复到新机器后需在 `~/.agy-profiles/matt` 和 `~/.agy-profiles/pstack` 中各自执行 `git init` 作为隔离边界）。
+- `dsh` / `dst` / `dsh-remote`：`.dsh/profiles/dsh-tui/` 与 `.dsh-remote/profiles/dsh-tui/` 的 profile 清单、`cordis.patch.yml`、`pnpm-lock.yaml`，`.dsh-tui/` 的 `settings.json` / `model.json` / `model-recents.json`，以及 `tools/dsh-remote-runtime`、`tools/dsh-remote-cli` 的 npm 清单（不含 `node_modules`、凭据、设备密钥与会话数据）。
+- `AgentsView`：`tools/AgentsView/agentsview-mcp` 包装脚本与 `tools/AgentsView/agentsview-gaps` 本地插件（不含 `agentsview` 二进制与 `data/`）。
 - 通用 skills 来源与版本信息：`.agents/.skill-lock.json`。
 
 路径清单在 `sync-manifest.json`；最近一次选中的文件在 `.sync-index.json`。

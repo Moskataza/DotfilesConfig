@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "AgentsView 差距复盘",
+    "description": "通过 MCP 读取 AgentsView 归档，报告 Agent 环境中的效能缺口，并把一条获准的发现落成检查、脚本或 skill。",
+    "detail": "docs/DETAIL.md"
+  }
+}
