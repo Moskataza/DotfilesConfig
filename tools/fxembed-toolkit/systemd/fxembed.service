@@ -1,0 +1,23 @@
+[Unit]
+Description=FxEmbed Local X/Twitter API Proxy
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/kataz/tools/FxEmbed
+Environment=HOST=127.0.0.1
+Environment=PORT=8787
+Environment=HTTP_PROXY=http://127.0.0.1:7898
+Environment=HTTPS_PROXY=http://127.0.0.1:7898
+Environment=ALL_PROXY=http://127.0.0.1:7898
+Environment=NO_PROXY=localhost,127.0.0.1,::1
+EnvironmentFile=-/home/kataz/tools/FxEmbed/.env
+ExecStart=/home/kataz/.nvm/versions/node/v24.21.0/bin/node /home/kataz/tools/FxEmbed/tools/dev-proxy.mjs
+Restart=on-failure
+RestartSec=2
+KillSignal=SIGTERM
+SuccessExitStatus=143
+TimeoutStopSec=10
+
+[Install]
+WantedBy=default.target

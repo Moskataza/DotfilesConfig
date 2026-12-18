@@ -1,0 +1,10 @@
+{
+  "plugins": {
+    "fxembed-toolkit": {
+      "enabled": false
+    },
+    "swarm": {
+      "enabled": true
+    }
+  }
+}

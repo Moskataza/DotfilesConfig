@@ -1,0 +1,8 @@
+[Unit]
+Description=agy-gdrive automatic Google Drive workspace sync
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/kataz/tools/agy-gdrive/bin/gdrive-lib autosync run
+Nice=10

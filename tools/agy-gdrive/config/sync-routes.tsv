@@ -1,0 +1,9 @@
+# agy-gdrive declarative auto-sync routes (tab-separated)
+# Columns: project	mode	local_path	remote_rel	category	includes
+# Modes:
+#   sync-repo  Local owns (rclone sync docs/repo & src/<category>, copyto CODEBASE_FACTS.md)
+#   copy-push  Local owns additive (rclone copy local -> ai-drive:<remote_rel>)
+#   copy-pull  Web/Drive owns (rclone copy ai-drive:<remote_rel> -> local)
+#   bisync     Shared two-way (rclone bisync with --conflict-resolve newer --conflict-loser num)
+01_dotfiles	sync-repo	/home/kataz/dotfiles	03_projects/01_dotfiles	code	sync.py,sync-manifest.json,test_sync.py,install.sh,.gitignore
+01_dotfiles	copy-pull	/home/kataz/tools/agy-gdrive/local-mirror/01_dotfiles/outputs	03_projects/01_dotfiles/outputs	code	-

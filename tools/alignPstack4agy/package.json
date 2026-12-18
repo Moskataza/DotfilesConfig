@@ -1,0 +1,15 @@
+{
+  "name": "align-pstack4agy",
+  "version": "2.0.0",
+  "description": "Align official cursor/plugins/pstack to Antigravity CLI (agy)",
+  "type": "module",
+  "bin": {
+    "alignPstack4agy": "./bin/alignPstack4agy.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

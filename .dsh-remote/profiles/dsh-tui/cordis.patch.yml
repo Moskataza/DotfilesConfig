@@ -22,3 +22,12 @@
             - TIMEOUT
             - TRANSPORT
             - STREAM_CLOSED
+
+- insert:
+    - id: mcp-agentsview
+      name: "@deepseek-ai/dsh-mcp-client"
+      config:
+        transport: stdio
+        serverName: agentsview
+        command: /home/kataz/tools/AgentsView/agentsview-mcp
+        args: []

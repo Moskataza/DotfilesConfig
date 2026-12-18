@@ -158,3 +158,4 @@ claude-work() {
 
 # Added by Antigravity CLI installer
 export PATH="/home/kataz/.local/bin:$PATH"
+export PATH="$HOME/flutter/bin:$PATH"

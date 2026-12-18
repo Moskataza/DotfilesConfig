@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+exec python3 "$DIR/agy-pair.py" run \
+  --token-mode=shim \
+  --reader "$DIR/agy-reader" \
+  --shim "$DIR/agy-pair-shim.so" \
+  -- "$@"

@@ -74,6 +74,8 @@ export AGY_PROXY="${AGY_PROXY:-http://127.0.0.1:7898}"
 export AGY_PROFILES_DIR="${AGY_PROFILES_DIR:-$HOME/.agy-profiles}"
 export AGY_MATT_DIR="${AGY_MATT_DIR:-$AGY_PROFILES_DIR/matt}"
 export AGY_PSTACK_DIR="${AGY_PSTACK_DIR:-$AGY_PROFILES_DIR/pstack}"
+export AGY_PSTACK_ORIGIN_DIR="${AGY_PSTACK_ORIGIN_DIR:-$AGY_PROFILES_DIR/pstack-origin}"
+export AGY_OVLF_DIR="${AGY_OVLF_DIR:-$AGY_PROFILES_DIR/ovlf}"
 
 agy() {
     local -a extra_args=()
@@ -105,6 +107,14 @@ agy-pstack() {
     AGY_PROFILE="pstack" AGY_PROFILE_DIR="$AGY_PSTACK_DIR" agy "$@"
 }
 
+agy-pstack-origin() {
+    AGY_PROFILE="pstack-origin" AGY_PROFILE_DIR="$AGY_PSTACK_ORIGIN_DIR" agy "$@"
+}
+
+agy-ovlf() {
+    AGY_PROFILE="ovlf" AGY_PROFILE_DIR="$AGY_OVLF_DIR" agy "$@"
+}
+
 agy-shim() {
     local -a extra_args=()
     if [[ -n "${AGY_PROFILE_DIR:-}" ]]; then
@@ -133,6 +143,14 @@ agy-matt-shim() {
 
 agy-pstack-shim() {
     AGY_PROFILE="pstack" AGY_PROFILE_DIR="$AGY_PSTACK_DIR" agy-shim "$@"
+}
+
+agy-pstack-origin-shim() {
+    AGY_PROFILE="pstack-origin" AGY_PROFILE_DIR="$AGY_PSTACK_ORIGIN_DIR" agy-shim "$@"
+}
+
+agy-ovlf-shim() {
+    AGY_PROFILE="ovlf" AGY_PROFILE_DIR="$AGY_OVLF_DIR" agy-shim "$@"
 }
 
 # set the HTTP for the results
@@ -174,6 +192,25 @@ export PATH="$HOME/tools/go/bin:$PATH"
 # agy-reader
 export PATH="$HOME/tools/agy-reader:$PATH"
 
+# ============================================================
+# DeepSeek Harness - Dedicated AI Proxy
+# ============================================================
+
+export DSH_PROXY="${DSH_PROXY:-http://127.0.0.1:7898}"
+
+# Local DSH TUI
+dst() {
+    HTTP_PROXY="$DSH_PROXY" \
+    HTTPS_PROXY="$DSH_PROXY" \
+    ALL_PROXY="$DSH_PROXY" \
+    http_proxy="$DSH_PROXY" \
+    https_proxy="$DSH_PROXY" \
+    all_proxy="$DSH_PROXY" \
+    NO_PROXY="localhost,127.0.0.1,::1" \
+    no_proxy="localhost,127.0.0.1,::1" \
+    NODE_USE_ENV_PROXY=1 \
+    command dsh-tui "$@"
+}
 
 # Independent DSH Remote Runtime
 dsh-remote() {
@@ -181,6 +218,15 @@ dsh-remote() {
 
     DSH_HOME="$HOME/.dsh-remote" \
     PATH="$runtime/node_modules/.bin:$PATH" \
+    HTTP_PROXY="$DSH_PROXY" \
+    HTTPS_PROXY="$DSH_PROXY" \
+    ALL_PROXY="$DSH_PROXY" \
+    http_proxy="$DSH_PROXY" \
+    https_proxy="$DSH_PROXY" \
+    all_proxy="$DSH_PROXY" \
+    NO_PROXY="localhost,127.0.0.1,::1" \
+    no_proxy="localhost,127.0.0.1,::1" \
+    NODE_USE_ENV_PROXY=1 \
     "$runtime/node_modules/.bin/dsh" "$@"
 }
 
@@ -195,6 +241,26 @@ ds-harness-remote() {
 
     DSH_HOME="$HOME/.dsh-remote" \
     PATH="$runtime/node_modules/.bin:$PATH" \
+    HTTP_PROXY="$DSH_PROXY" \
+    HTTPS_PROXY="$DSH_PROXY" \
+    ALL_PROXY="$DSH_PROXY" \
+    http_proxy="$DSH_PROXY" \
+    https_proxy="$DSH_PROXY" \
+    all_proxy="$DSH_PROXY" \
+    NO_PROXY="localhost,127.0.0.1,::1" \
+    no_proxy="localhost,127.0.0.1,::1" \
+    NODE_USE_ENV_PROXY=1 \
     "$runtime/node_modules/.bin/ds-harness-remote" "$@"
 }
 
+# >>> agy-gdrive >>>
+export AGY_GDRIVE_DIR="${AGY_GDRIVE_DIR:-$AGY_PROFILES_DIR/gdrive}"
+
+agy-gdrive() {
+    AGY_PROFILE="gdrive" AGY_PROFILE_DIR="$AGY_GDRIVE_DIR" agy "$@"
+}
+
+agy-gdrive-shim() {
+    AGY_PROFILE="gdrive" AGY_PROFILE_DIR="$AGY_GDRIVE_DIR" agy-shim "$@"
+}
+# <<< agy-gdrive <<<

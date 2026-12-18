@@ -1,0 +1,5 @@
+# Mounted Google Drive workspace & local runtime state
+gdrive-lib/
+.state/
+*.tmp
+.DS_Store

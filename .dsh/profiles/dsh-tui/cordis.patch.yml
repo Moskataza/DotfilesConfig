@@ -31,3 +31,11 @@
         serverName: agentsview
         command: /home/kataz/tools/AgentsView/agentsview-mcp
         args: []
+
+- id: agent-default-model
+  config:
+    provider: kakou
+    model: deepseek-v4.1-flash
+
+- id: llm-deepseek
+  disabled: true

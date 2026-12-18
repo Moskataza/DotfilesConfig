@@ -3,6 +3,7 @@
   "private": true,
   "dependencies": {
     "@deepseek-harness-tui/dsh-tui": "0.20.1",
+    "@local/agentsview-gaps": "link:/home/kataz/tools/AgentsView/agentsview-gaps",
     "ds-harness-remote-tui": "0.6.5"
   },
   "dsh": {
@@ -10,7 +11,8 @@
       "bundles": [
         "@deepseek-ai/dsh-base",
         "@deepseek-harness-tui/dsh-tui",
-        "ds-harness-remote-tui"
+        "ds-harness-remote-tui",
+        "@local/agentsview-gaps"
       ]
     }
   }

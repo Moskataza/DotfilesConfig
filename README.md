@@ -9,10 +9,10 @@
 - Git、GitHub CLI（不含 hosts.yml）、pip、Conda、npm、htop、Debug MCP。
 - Codex：主配置、Code / Writer 配置及其本地插件目录。
 - Claude：脱敏后的 settings、个人指令、自定义 agent 和选定的个人 skills；claude-work 设置。
-- Antigravity (`agy`)：CLI 设置（`.gemini/antigravity-cli/settings.json`）、状态栏配置（`.agy-powerline/statusline.config.json`、`.local/bin/agy-statusline.sh`），以及隔离配置目录 `.agy-profiles/`（`matt` skills 与 `pstack` plugin；恢复到新机器后需在 `~/.agy-profiles/matt` 和 `~/.agy-profiles/pstack` 中各自执行 `git init` 作为隔离边界）。
-- `dsh` / `dst` / `dsh-remote`：`.dsh/profiles/dsh-tui/` 与 `.dsh-remote/profiles/dsh-tui/` 的 profile 清单、`cordis.patch.yml`、`pnpm-lock.yaml`，`.dsh-tui/` 的 `settings.json` / `model.json` / `model-recents.json`，以及 `tools/dsh-remote-runtime`、`tools/dsh-remote-cli` 的 npm 清单（不含 `node_modules`、凭据、设备密钥与会话数据）。
-- `AgentsView`：`tools/AgentsView/agentsview-mcp` 包装脚本与 `tools/AgentsView/agentsview-gaps` 本地插件（不含 `agentsview` 二进制与 `data/`）。
-- 通用 skills 来源与版本信息：`.agents/.skill-lock.json`。
+- Antigravity (`agy`)：CLI 设置（`.gemini/antigravity-cli/settings.json`）、全局配置/插件/skills（`.gemini/config/`）、状态栏配置（`.agy-powerline/statusline.config.json`、`.local/bin/agy-statusline.sh`），以及隔离配置目录 `.agy-profiles/`（`gdrive`、`matt`、`ovlf`、`pstack`、`pstack-origin`；恢复到新机器后需在各 profile 根目录执行 `git init` 作为隔离边界）。
+- `dsh` / `dst` / `dsh-remote`：`.dsh/AGENTS.md`、`.dsh-remote/AGENTS.md`、`.dsh/profiles/dsh-tui/` 与 `.dsh-remote/profiles/dsh-tui/` 的 profile 清单、`cordis.patch.yml`、`pnpm-lock.yaml`，`.dsh-tui/` 的 `settings.json` / `model.json` / `model-recents.json`，以及 `tools/dsh-remote-runtime`、`tools/dsh-remote-cli` 的 npm 清单（不含 `node_modules`、凭据、设备密钥、会话数据与 `xres/` 抓取缓存）。
+- 自建 `tools/` 工具与用户服务：`tools/AGENTS.md`、`tools/agy-gdrive/`（脚本、配置、插件与模板，不含 `gdrive-lib/` 挂载点、`local-mirror/` 与 `.state/`）及对应 systemd user timer（`.config/systemd/user/agy-gdrive-autosync.{service,timer}`）、`tools/alignPstack4agy/`、`tools/fxembed-toolkit/`、`tools/gemini-mcp/`（配置与 npm 清单，不含 `node_modules`）、`tools/agy-reader/{agy-shim,agy-pair.py}`，以及 `tools/AgentsView/{agentsview-mcp,agentsview-gaps}`（不含编译二进制与 `data/`）。
+- 通用 skills：`.agents/skills/`（`ast-grep`、`ast-grep-outline`）及 `.agents/.skill-lock.json`（保留历史副本）。
 
 路径清单在 `sync-manifest.json`；最近一次选中的文件在 `.sync-index.json`。
 普通文件按字节复制，Claude JSON 仅在含凭据字段时移除相应字段。

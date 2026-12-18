@@ -11,6 +11,9 @@ importers:
       '@deepseek-harness-tui/dsh-tui':
         specifier: 0.20.1
         version: 0.20.1(@deepseek-ai/schemastery@3.19.0)
+      '@local/agentsview-gaps':
+        specifier: link:/home/kataz/tools/AgentsView/agentsview-gaps
+        version: link:../../../tools/AgentsView/agentsview-gaps
       ds-harness-remote-tui:
         specifier: 0.6.5
         version: 0.6.5(@deepseek-ai/dsh-brand@0.2.2-rc.1)(@deepseek-ai/dsh-credentials@0.2.2-rc.1)(@deepseek-ai/dsh-native-command@0.2.2-rc.1)(@deepseek-ai/dsh-typert-protocol@0.2.2-rc.1)(@deepseek-ai/dsh-util-values@0.2.2-rc.1)

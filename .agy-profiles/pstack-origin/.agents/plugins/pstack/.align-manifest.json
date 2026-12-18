@@ -1,0 +1,138 @@
+{
+  "tool": "alignPstack4agy",
+  "schemaVersion": 2,
+  "upstream": {
+    "repo": "https://github.com/cursor/plugins.git",
+    "branch": "main",
+    "subdir": "pstack",
+    "commitSha": "ecaecf2a4bcdf75d2e0ebfcd3a20dcdbcb2320a8",
+    "shortSha": "ecaecf2",
+    "commitDate": "2026-12-07T18:08:01-08:00",
+    "commitSubject": "Merge pull request #1466 from djiang-jq/djiang/add-zendesk-plugin",
+    "version": "0.15.51",
+    "skills": [
+      "architect",
+      "arena",
+      "automate-me",
+      "benchmark-checklist",
+      "blast-radius",
+      "bro",
+      "correct",
+      "create-formal-verification-skill",
+      "create-verification-skill",
+      "figure-it-out",
+      "how",
+      "in-your-own-words",
+      "interrogate",
+      "ketchup",
+      "ketchup-video",
+      "maintain-formal-verification-skill",
+      "maintain-verification-skill",
+      "make-bot-ui",
+      "no-comments",
+      "no-prose",
+      "poteto-help",
+      "poteto-mode",
+      "principle-attack-the-premise",
+      "principle-boundary-discipline",
+      "principle-build-the-lever",
+      "principle-encode-lessons-in-structure",
+      "principle-exhaust-the-design-space",
+      "principle-experience-first",
+      "principle-explain-the-number",
+      "principle-fix-root-causes",
+      "principle-foundational-thinking",
+      "principle-guard-the-context-window",
+      "principle-laziness-protocol",
+      "principle-make-operations-idempotent",
+      "principle-migrate-callers-then-delete-legacy-apis",
+      "principle-minimize-reader-load",
+      "principle-model-the-domain",
+      "principle-never-block-on-the-human",
+      "principle-outcome-oriented-execution",
+      "principle-prove-it-works",
+      "principle-redesign-from-first-principles",
+      "principle-separate-before-serializing-shared-state",
+      "principle-sequence-verifiable-units",
+      "principle-subtract-before-you-add",
+      "principle-test-behavior-not-implementation",
+      "principle-type-system-discipline",
+      "recall",
+      "reflect",
+      "reframe",
+      "setup-pstack",
+      "sharpen",
+      "show-me-your-work",
+      "statechart",
+      "swarm",
+      "tdd",
+      "teach",
+      "technical-writing",
+      "typescript-best-practices",
+      "unslop",
+      "why"
+    ]
+  },
+  "includeAgents": false,
+  "ruleReport": {
+    "totalFilesModified": 74,
+    "totalReplacements": 142,
+    "rules": [
+      {
+        "id": "strip-cursor-frontmatter",
+        "category": "frontmatter",
+        "description": "Remove Cursor-only frontmatter keys (icon, color, disable-model-invocation) from SKILL.md files",
+        "filesModified": 59,
+        "replacements": 61
+      },
+      {
+        "id": "rewrite-model-sheet-path",
+        "category": "paths",
+        "description": "Rewrite ~/.cursor/rules/pstack-models.mdc to Antigravity profile pstack-models.md path",
+        "filesModified": 5,
+        "replacements": 8
+      },
+      {
+        "id": "rewrite-cursor-paths",
+        "category": "paths",
+        "description": "Rewrite .cursor/skills/, ~/.cursor/skills/, and .cursor/worktrees/ paths to Antigravity equivalents",
+        "filesModified": 5,
+        "replacements": 13
+      },
+      {
+        "id": "rewrite-transcript-paths",
+        "category": "transcripts",
+        "description": "Rewrite Cursor agent-transcripts paths and worktree-audit.sh to Antigravity brain transcripts",
+        "filesModified": 6,
+        "replacements": 11
+      },
+      {
+        "id": "rewrite-interaction-primitives",
+        "category": "primitives",
+        "description": "Rewrite AskQuestion, create-skill, generalPurpose, and Cursor cloud agent to Antigravity primitives",
+        "filesModified": 12,
+        "replacements": 22
+      },
+      {
+        "id": "rewrite-cursor-team-kit",
+        "category": "plugins",
+        "description": "Replace cursor-team-kit (/deslop, control-ui, control-cli) references with Antigravity native workflows",
+        "filesModified": 5,
+        "replacements": 7
+      },
+      {
+        "id": "rewrite-cursor-model-slugs",
+        "category": "models",
+        "description": "Rewrite hardcoded Cursor model slugs to Antigravity Model enum values (pro, flash, flash_lite)",
+        "filesModified": 9,
+        "replacements": 20
+      }
+    ]
+  },
+  "auditReport": {
+    "clean": true,
+    "uncoveredCount": 0,
+    "allowlistedCount": 8
+  },
+  "alignedAt": "2026-12-08T07:54:56.852Z"
+}

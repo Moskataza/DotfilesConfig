@@ -1,0 +1,400 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SCRIPT_PATH="${BASH_SOURCE[0]}"
+while [[ -L "$SCRIPT_PATH" ]]; do
+  LINK_DIR="$(cd -P "$(dirname "$SCRIPT_PATH")" && pwd)"
+  SCRIPT_PATH="$(readlink "$SCRIPT_PATH")"
+  [[ "$SCRIPT_PATH" == /* ]] || SCRIPT_PATH="$LINK_DIR/$SCRIPT_PATH"
+done
+GDRIVE_LIB_HOME="$(cd -P "$(dirname "$SCRIPT_PATH")/.." && pwd)"
+
+# shellcheck source=../lib/rclone-guard.sh
+source "$GDRIVE_LIB_HOME/lib/rclone-guard.sh"
+# shellcheck source=../lib/mount.sh
+source "$GDRIVE_LIB_HOME/lib/mount.sh"
+# shellcheck source=../lib/index.sh
+source "$GDRIVE_LIB_HOME/lib/index.sh"
+# shellcheck source=../lib/pack.sh
+source "$GDRIVE_LIB_HOME/lib/pack.sh"
+# shellcheck source=../lib/seed.sh
+source "$GDRIVE_LIB_HOME/lib/seed.sh"
+# shellcheck source=../lib/project.sh
+source "$GDRIVE_LIB_HOME/lib/project.sh"
+# shellcheck source=../lib/autosync.sh
+source "$GDRIVE_LIB_HOME/lib/autosync.sh"
+
+usage() {
+  cat <<EOF
+Usage: gdrive-lib <command> [args]
+
+Commands:
+  init       [--remote <gdrive>] [--root <gemini-workspace>]  Create ai-drive alias, workspace dirs, and seed rules
+  seed-rules [--force]                                        Write 00_RULES/00_START_HERE (.md/.txt) & templates to Drive
+  mount      [--dir <path>] [--unmount | --status]            Idempotently mount/unmount ai-drive via FUSE
+  doctor                                                      Audit alias, mount, duplicates, and 04_skills caps
+  index      [--write]                                        Generate or update 00_INDEX.md
+  inbox      --list | --file <name> --project <slug> [--account <tag>] [--topic <slug>]
+                                                              List or archive inbox drops into 03_projects/
+  pack       [--skill] <slug>                                 Build .txt handoff mirror or validate 04_skills/<slug>
+  project    <init|status|account|mastery|playbook|sync-repo|archive> Manage 03_projects/<NN>_<slug>/ lifecycle, repo facts, states, & Mastery Mode
+  autosync   <add|list|remove|run|install|status|uninstall>   Automatic background sync engine (sync-repo, copy-push, copy-pull, bisync)
+  archive    <rel-path>                                       Safe move to 99_archive/<date>/<rel-path> (default cleanup)
+  rc         [--scope ai-drive|gdrive] <subcmd> [args...]     Run allowlisted safe rclone operations across ai-drive or full gdrive
+  dedupe     [--scope ai-drive|gdrive] [--apply]              Audit (dry-run) or fix duplicate filenames on Drive
+  delete     [--scope ai-drive|gdrive] [--recursive] [--confirm-delete] <rel-path>
+                                                              Dry-run by default; requires explicit --confirm-delete after human approval
+  help                                                        Show this message
+EOF
+}
+
+cmd_init() {
+  local base_remote="$GDRIVE_BASE_REMOTE"
+  local remote_root="$GDRIVE_REMOTE_ROOT"
+  local target_spec=""
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --remote) base_remote="$2"; shift 2 ;;
+      --root) remote_root="$2"; shift 2 ;;
+      --target) target_spec="$2"; shift 2 ;;
+      *) die "init: unknown option: $1" ;;
+    esac
+  done
+
+  require_rclone
+  if [[ -z "$target_spec" ]]; then
+    require_remote "$base_remote"
+    target_spec="${base_remote}:${remote_root}"
+  fi
+
+  if alias_exists; then
+    echo "Alias '${GDRIVE_ALIAS}:' already exists; ensuring target -> $target_spec"
+    rclone config update "${GDRIVE_ALIAS}" remote "$target_spec" >/dev/null
+  else
+    rclone config create "${GDRIVE_ALIAS}" alias remote="$target_spec" >/dev/null
+    echo "Created rclone alias '${GDRIVE_ALIAS}:' -> $target_spec"
+  fi
+
+  local d
+  for d in "${STANDARD_DIRS[@]}"; do
+    rclone_safe mkdir "${GDRIVE_ALIAS}:${d}"
+  done
+  echo "Ensured standard workspace directories under ${GDRIVE_ALIAS}:"
+
+  cmd_seed_rules
+}
+
+cmd_doctor() {
+  local issues=0
+  require_rclone
+  echo "rclone: $(rclone version | head -n 1)"
+
+  if alias_exists; then
+    echo "alias:  OK (${GDRIVE_ALIAS}:)"
+  else
+    echo "alias:  MISSING (${GDRIVE_ALIAS}:) -> run 'gdrive-lib init'"
+    issues=$((issues + 1))
+  fi
+
+  local root=""
+  if root="$(active_local_root)"; then
+    echo "mount:  OK ($root)"
+  else
+    echo "mount:  NOT_MOUNTED ($GDRIVE_MOUNT_DIR) -> run 'gdrive-lib mount'"
+  fi
+
+  if alias_exists; then
+    echo "dedupe: checking duplicates on ${GDRIVE_ALIAS}: (--dry-run)..."
+    local dedupe_out="" dedupe_rc=0
+    set +e
+    dedupe_out="$(rclone_safe dedupe --dedupe-mode rename --dry-run "${GDRIVE_ALIAS}:" 2>&1)"
+    dedupe_rc=$?
+    set -e
+    if (( dedupe_rc != 0 )); then
+      echo "dedupe: WARN (dedupe check failed)"
+      issues=$((issues + 1))
+    elif printf '%s\n' "$dedupe_out" | grep -Eqi '(found [0-9]+ files with duplicate|found [0-9]+ duplicate|identical duplicates|duplicates of this directory|merging contents of duplicate|renaming to|skipped (rename|delete)|deleted [0-9]+ extra copies|duplicate object)'; then
+      echo "dedupe: WARN (duplicates detected; run 'gdrive-lib dedupe --apply')"
+      issues=$((issues + 1))
+    else
+      echo "dedupe: OK"
+    fi
+  fi
+
+  if [[ -n "$root" && -d "$root/04_skills" ]]; then
+    local sdir count name
+    for sdir in "$root/04_skills"/*; do
+      [[ -d "$sdir" ]] || continue
+      name="$(basename "$sdir")"
+      count="$(find "$sdir" -type f ! -name '.*' | wc -l | tr -d ' ')"
+      if (( count > 10 )); then
+        echo "skill:  FAIL '$name' has $count files (>10)"
+        issues=$((issues + 1))
+      else
+        echo "skill:  OK '$name' ($count/10 files)"
+      fi
+    done
+  fi
+
+  if (( issues > 0 )); then
+    echo "doctor: $issues issue(s) found"
+    return 1
+  fi
+  echo "doctor: PASS"
+}
+
+cmd_inbox() {
+  local mode="list"
+  local filename="" project="" account="unknown" topic=""
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --list) mode="list"; shift ;;
+      --file) mode="move"; filename="$2"; shift 2 ;;
+      --project) project="$2"; shift 2 ;;
+      --account) account="$2"; shift 2 ;;
+      --topic) topic="$2"; shift 2 ;;
+      *) die "inbox: unknown option: $1" ;;
+    esac
+  done
+
+  local root=""
+  if root="$(active_local_root)"; then
+    if [[ "$mode" == "list" ]]; then
+      find "$root/02_inbox" -maxdepth 2 -type f ! -name '.*' 2>/dev/null | sed "s|^$root/||" | LC_ALL=C sort
+      return 0
+    fi
+
+    [[ -n "$filename" && -n "$project" ]] || die "inbox --file <name> --project <slug> required"
+    validate_rel_path "$filename"
+    validate_slug "$project"
+    validate_slug "$account"
+
+    local src="$root/02_inbox/$filename"
+    [[ -f "$src" ]] || die "inbox file not found: $src"
+
+    local base ext slug_topic today dst_dir dst
+    base="$(basename "$filename")"
+    if [[ "$base" == *.* ]]; then
+      ext=".${base##*.}"
+      slug_topic="${topic:-${base%.*}}"
+    else
+      ext=""
+      slug_topic="${topic:-$base}"
+    fi
+    slug_topic="$(printf '%s' "$slug_topic" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9_-]+/-/g; s/^-+|-+$//g')"
+    [[ -n "$slug_topic" ]] || slug_topic="note"
+    today="$(date +%Y-%m-%d)"
+
+    dst_dir="$root/03_projects/$project/logs"
+    mkdir -p "$dst_dir"
+    dst="$dst_dir/${today}_${slug_topic}_${account}${ext}"
+    if [[ -e "$dst" ]]; then
+      dst="$dst_dir/${today}_${slug_topic}_${account}_$(date +%H%M%S)${ext}"
+    fi
+
+    mv -n "$src" "$dst"
+    echo "Archived inbox file: ${dst#"$root"/}"
+  else
+    require_alias
+    if [[ "$mode" == "list" ]]; then
+      rclone_safe lsf "${GDRIVE_ALIAS}:02_inbox"
+      return 0
+    fi
+    die "inbox --file requires mounted workspace (run: gdrive-lib mount)"
+  fi
+}
+
+cmd_archive() {
+  local rel="${1:-}"
+  validate_rel_path "$rel"
+  [[ "$rel" != 99_archive/* ]] || die "path is already under 99_archive/: $rel"
+
+  local today
+  today="$(date +%Y-%m-%d)"
+  local root=""
+
+  if root="$(active_local_root)"; then
+    local src="$root/$rel"
+    [[ -e "$src" ]] || die "path not found: $src"
+    local dst="$root/99_archive/$today/$rel"
+    mkdir -p "$(dirname "$dst")"
+    if [[ -e "$dst" ]]; then
+      dst="${dst}.$(date +%H%M%S)"
+    fi
+    mv -n "$src" "$dst"
+    echo "Archived: $rel -> ${dst#"$root"/}"
+  else
+    require_alias
+    rclone_safe moveto "${GDRIVE_ALIAS}:${rel}" "${GDRIVE_ALIAS}:99_archive/${today}/${rel}"
+    echo "Archived (remote): $rel -> 99_archive/${today}/${rel}"
+  fi
+}
+
+cmd_rc() {
+  local scope="ai-drive"
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --scope) scope="$2"; shift 2 ;;
+      --) shift; break ;;
+      -*) die "rc: unknown option before subcommand: $1" ;;
+      *) break ;;
+    esac
+  done
+
+  local subcmd="${1:-}"
+  [[ -n "$subcmd" ]] || die "usage: gdrive-lib rc [--scope ai-drive|gdrive] <subcmd> [args...]"
+  shift
+
+  if ! is_safe_rclone_subcmd "$subcmd"; then
+    die "rclone subcommand '$subcmd' is not allowed via 'rc'. For deletion, get explicit user approval and use: gdrive-lib delete <path> --confirm-delete"
+  fi
+
+  local remote
+  remote="$(resolve_scope_remote "$scope")"
+  require_remote "$remote"
+
+  # Convenience: if caller runs single-target read commands without a remote: prefix, prefix with <remote>:.
+  local -a args=("$@")
+  case "$subcmd" in
+    ls|lsf|lsl|lsd|lsjson|tree|cat|size|about|link|md5sum|sha1sum|dedupe|mkdir)
+      if [[ "${#args[@]}" -eq 0 ]]; then
+        args=("${remote}:")
+      else
+        local last_idx=$(( ${#args[@]} - 1 ))
+        local last_arg="${args[$last_idx]}"
+        if [[ "$last_arg" != -* && "$last_arg" != *:* ]]; then
+          args[$last_idx]="${remote}:${last_arg}"
+        fi
+      fi
+      ;;
+  esac
+
+  rclone_safe "$subcmd" "${args[@]}"
+}
+
+cmd_dedupe() {
+  local scope="ai-drive"
+  local apply=0
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --scope) scope="$2"; shift 2 ;;
+      --apply) apply=1; shift ;;
+      *) die "dedupe: unknown option: $1" ;;
+    esac
+  done
+
+  local remote
+  remote="$(resolve_scope_remote "$scope")"
+  require_remote "$remote"
+
+  if [[ "$apply" -eq 1 ]]; then
+    rclone_safe dedupe --dedupe-mode rename "${remote}:"
+  else
+    echo "DRY-RUN: checking duplicates on ${remote}: (pass --apply to rename duplicates)"
+    rclone_safe dedupe --dedupe-mode rename --dry-run "${remote}:"
+  fi
+}
+
+cmd_delete() {
+  local scope="ai-drive"
+  local recursive=0
+  local confirmed=0
+  local target=""
+
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --scope) scope="$2"; shift 2 ;;
+      --recursive) recursive=1; shift ;;
+      --confirm-delete) confirmed=1; shift ;;
+      -*) die "delete: unknown option: $1" ;;
+      *) target="$1"; shift ;;
+    esac
+  done
+
+  [[ -n "$target" ]] || die "usage: gdrive-lib delete [--scope ai-drive|gdrive] [--recursive] [--confirm-delete] <rel-path>"
+  [[ "$target" != /* ]] || die "delete path must be relative to the selected scope remote: $target"
+  [[ "$target" != *".."* ]] || die "path traversal ('..') is forbidden: $target"
+  [[ "$target" != "." && "$target" != "/" ]] || die "refusing to delete entire remote root"
+
+  local remote
+  remote="$(resolve_scope_remote "$scope")"
+  require_remote "$remote"
+  local full_target="${remote}:${target}"
+
+  local op="deletefile"
+  [[ "$recursive" -eq 1 ]] && op="purge"
+
+  if [[ "$confirmed" -eq 0 ]]; then
+    echo "DRY-RUN ONLY ($op $full_target): No files were deleted."
+    rclone_safe "$op" --dry-run "$full_target"
+    echo "Ask the user for explicit confirmation of '$full_target', then re-run with --confirm-delete." >&2
+    return 2
+  fi
+
+  rclone_safe "$op" "$full_target"
+  echo "Deleted ($op): $full_target"
+}
+
+cmd_refresh() {
+  local dir="$GDRIVE_MOUNT_DIR"
+  while [[ $# -gt 0 ]]; do
+    case "$1" in
+      --dir) dir="$2"; shift 2 ;;
+      *) die "refresh: unknown option: $1" ;;
+    esac
+  done
+  dir="${dir%/}"
+
+  local root=""
+  if [[ "$dir" != "${GDRIVE_MOUNT_DIR%/}" ]]; then
+    is_mounted "$dir" || die "refresh requires mounted workspace at $dir (run: gdrive-lib mount --dir $dir)"
+    root="$dir"
+  else
+    root="$(active_local_root)" || die "refresh requires mounted workspace (run: gdrive-lib mount)"
+    root="${root%/}"
+  fi
+
+  local pid signaled=0 cmdline
+  for pid in $(pgrep -x rclone 2>/dev/null || true); do
+    [[ -r "/proc/$pid/cmdline" ]] || continue
+    cmdline="$(tr '\0' ' ' < "/proc/$pid/cmdline" 2>/dev/null || true)"
+    if [[ "$cmdline" == *" mount "*" ${GDRIVE_ALIAS}: "*" $root"* ]]; then
+      if kill -HUP "$pid" 2>/dev/null; then
+        signaled=$((signaled + 1))
+      fi
+    fi
+  done
+
+  if (( signaled > 0 )); then
+    echo "Signaled $signaled rclone mount process(es) (${GDRIVE_ALIAS}: -> $root) to flush VFS directory cache."
+  else
+    echo "Workspace root is active ($root); no matching rclone mount daemon to signal."
+  fi
+}
+
+main() {
+  local cmd="${1:-help}"
+  shift || true
+  case "$cmd" in
+    init) cmd_init "$@" ;;
+    seed-rules) cmd_seed_rules "$@" ;;
+    mount) cmd_mount "$@" ;;
+    refresh) cmd_refresh "$@" ;;
+    doctor) cmd_doctor "$@" ;;
+    index) cmd_index "$@" ;;
+    inbox) cmd_inbox "$@" ;;
+    pack) cmd_pack "$@" ;;
+    project) cmd_project "$@" ;;
+    autosync) cmd_autosync "$@" ;;
+    archive) cmd_archive "$@" ;;
+    rc) cmd_rc "$@" ;;
+    dedupe) cmd_dedupe "$@" ;;
+    delete) cmd_delete "$@" ;;
+    help|-h|--help) usage ;;
+    *) die "unknown command: $cmd (try 'gdrive-lib help')" ;;
+  esac
+}
+
+main "$@"
